@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="detail-card">
+
+    {% if game.image %}
+        <img src="{{ game.image.url }}" alt="{{ game.title }}">
+    {% endif %}
+
+    <div class="detail-content">
+
+        <h1>{{ game.title }}</h1>
+
+        <p class="company">
+            {{ game.company }}
+        </p>
+
+        <p class="date">
+            Release Date: {{ game.release_date }}
+        </p>
+
+        <p class="description">
+            {{ game.description }}
+        </p>
+
+        <a href="{% url 'game_list' %}" class="btn">
+            ← Back to Games
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

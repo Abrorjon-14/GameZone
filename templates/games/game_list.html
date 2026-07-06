@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="page-title">Games</h1>
+
+<div class="games">
+
+    {% for game in games %}
+
+    <div class="card">
+
+        {% if game.image %}
+            <img src="{{ game.image.url }}" alt="{{ game.title }}">
+        {% endif %}
+
+        <div class="card-content">
+
+            <h2>{{ game.title }}</h2>
+
+            <p class="company">
+                {{ game.company }}
+            </p>
+
+            <p class="date">
+                {{ game.release_date }}
+            </p>
+
+            <a href="{{ game.get_absolute_url }}" class="btn">
+                View Details
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+        <p>No games found.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
